@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://markwiki-ai.vercel.app/sitemap.xml

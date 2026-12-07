@@ -20,3 +20,12 @@ _Add a screenshot of the workspace here._
 ## Tech stack
 
 Vite · React · Tailwind CSS · Supabase
+## ✨ Introducing MarkWiki
+
+Share ideas, tell your stories, and join discussions on MarkWiki — a community feed where you can create posts and participate in polls.
+
+💬 Read and share posts  
+📊 Vote in polls on the feed  
+🌐 Try it here: [markwiki-app-delta.vercel.app](https://markwiki-app-delta.vercel.app)
+
+Come explore MarkWiki and join the conversation!

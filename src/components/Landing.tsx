@@ -6,6 +6,8 @@ import {
   ListTree,
   Sparkles,
   Check,
+  Bot,
+  Braces,
 } from 'lucide-react';
 
 interface Props {
@@ -14,22 +16,22 @@ interface Props {
 
 const FEATURES = [
   {
-    icon: Columns2,
-    title: 'Split-screen editor',
+    icon: Braces,
+    title: 'Prompt library that stays tidy',
     description:
-      'Write Markdown on one side and watch the rendered page come together live on the other.',
+      'One page per prompt, playbook, or model note. Organize your best prompts in a wiki-style sidebar so the whole team finds them instantly.',
   },
   {
-    icon: ListTree,
-    title: 'Organized like a wiki',
+    icon: Columns2,
+    title: 'Live preview, zero guessing',
     description:
-      'Every thought gets a page. Browse, create, and reorganize your knowledge from a single sidebar.',
+      'Write prompts in Markdown and see the rendered result side by side — variables, examples, and output specs stay readable at a glance.',
   },
   {
     icon: History,
-    title: 'Version control built in',
+    title: 'Never lose a prompt version',
     description:
-      'Every save is a snapshot. Browse previous versions, preview them, and restore any edit in one click.',
+      'Every save is a snapshot. When a new model changes the game, roll back to the exact prompt wording that worked before.',
   },
 ];
 
@@ -44,6 +46,9 @@ export default function Landing({ onEnter }: Props) {
               <FileText className="w-5 h-5 text-white" />
             </div>
             <span className="font-bold text-lg tracking-tight">MarkWiki</span>
+            <span className="hidden sm:inline text-xs font-medium text-stone-500 border border-stone-200 rounded-full px-2 py-0.5 ml-1">
+              .ai
+            </span>
           </div>
           <button
             onClick={onEnter}
@@ -59,22 +64,23 @@ export default function Landing({ onEnter }: Props) {
       <section className="max-w-6xl mx-auto px-6 pt-20 pb-16 text-center">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-medium mb-6 animate-fade-up">
           <Sparkles className="w-3.5 h-3.5" />
-          Markdown + Wiki + Version Control
+          Prompts + Knowledge Base + Version Control
         </div>
         <h1 className="text-5xl sm:text-6xl font-bold tracking-tight leading-[1.1] max-w-3xl mx-auto animate-fade-up">
-          Your team's knowledge,
-          <span className="text-emerald-600"> versioned forever</span>
+          Your team's AI knowledge,
+          <span className="text-emerald-600"> versioned like code</span>
         </h1>
         <p className="mt-6 text-lg text-stone-600 max-w-2xl mx-auto leading-relaxed animate-fade-up">
-          MarkWiki gives you a clean Markdown editor, a wiki-style sidebar for
-          organizing pages, and a full version history so no edit is ever lost.
+          MarkWiki is a prompt wiki for the AI era — store your best prompts and
+          model playbooks in Markdown, share them with the team, and roll back to
+          any previous version the moment a model update breaks your flow.
         </p>
         <div className="mt-9 flex items-center justify-center gap-3 animate-fade-up">
           <button
             onClick={onEnter}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-medium hover:bg-emerald-700 shadow-lg shadow-emerald-600/20 transition-all hover:shadow-xl hover:shadow-emerald-600/25 hover:-translate-y-0.5"
           >
-            Start writing
+            Build your prompt library
             <ArrowRight className="w-4 h-4" />
           </button>
           <a
@@ -84,6 +90,9 @@ export default function Landing({ onEnter }: Props) {
             See features
           </a>
         </div>
+        <p className="mt-4 text-xs text-stone-400 animate-fade-up">
+          No signup needed — your workspace opens instantly.
+        </p>
       </section>
 
       {/* Editor mockup */}
@@ -93,37 +102,44 @@ export default function Landing({ onEnter }: Props) {
             <span className="w-3 h-3 rounded-full bg-red-400" />
             <span className="w-3 h-3 rounded-full bg-amber-400" />
             <span className="w-3 h-3 rounded-full bg-emerald-400" />
-            <span className="ml-3 text-xs text-stone-500 font-mono">markwiki — welcome.md</span>
+            <span className="ml-3 text-xs text-stone-500 font-mono">markwiki — prompt-customer-support.md</span>
           </div>
           <div className="grid grid-cols-2 divide-x divide-stone-800 font-mono text-[13px] leading-relaxed">
             <div className="p-5 text-stone-300">
-              <p><span className="text-stone-600">1</span>&nbsp;&nbsp;<span className="text-emerald-400"># Release Notes</span></p>
+              <p><span className="text-stone-600">1</span>&nbsp;&nbsp;<span className="text-emerald-400"># Support Ticket Triage</span></p>
               <p><span className="text-stone-600">2</span>&nbsp;&nbsp;</p>
-              <p><span className="text-stone-600">3</span>&nbsp;&nbsp;<span className="text-sky-400">**v2.4.0**</span> shipped today 🎉</p>
+              <p><span className="text-stone-600">3</span>&nbsp;&nbsp;<span className="text-sky-400">**Model:**</span> gpt-4.1 · temp 0.2</p>
               <p><span className="text-stone-600">4</span>&nbsp;&nbsp;</p>
-              <p><span className="text-stone-600">5</span>&nbsp;&nbsp;<span className="text-amber-300">- [x]</span> Dark mode</p>
-              <p><span className="text-stone-600">6</span>&nbsp;&nbsp;<span className="text-amber-300">- [x]</span> Faster search</p>
-              <p><span className="text-stone-600">7</span>&nbsp;&nbsp;<span className="text-amber-300">- [ ]</span> Mobile app</p>
+              <p><span className="text-stone-600">5</span>&nbsp;&nbsp;<span className="text-stone-500">You are a triage agent.</span></p>
+              <p><span className="text-stone-600">6</span>&nbsp;&nbsp;<span className="text-stone-500">Classify the ticket into</span></p>
+              <p><span className="text-stone-600">7</span>&nbsp;&nbsp;<span className="text-amber-300">- [x]</span> Bug report</p>
+              <p><span className="text-stone-600">8</span>&nbsp;&nbsp;<span className="text-amber-300">- [x]</span> Billing issue</p>
+              <p><span className="text-stone-600">9</span>&nbsp;&nbsp;<span className="text-amber-300">- [ ]</span> Feature request</p>
             </div>
             <div className="p-5 bg-stone-950/50">
-              <p className="text-white text-xl font-bold border-b border-stone-800 pb-2">Release Notes</p>
-              <p className="mt-3 text-stone-300"><strong className="text-white">v2.4.0</strong> shipped today 🎉</p>
+              <p className="text-white text-xl font-bold border-b border-stone-800 pb-2">Support Ticket Triage</p>
+              <p className="mt-3 text-stone-300"><strong className="text-white">Model:</strong> gpt-4.1 · temp 0.2</p>
+              <p className="mt-2 text-stone-400 italic">You are a triage agent. Classify the ticket into:</p>
               <ul className="mt-2 space-y-1">
                 <li className="flex items-center gap-2 text-stone-300">
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="line-through text-stone-500">Dark mode</span>
+                  <span className="line-through text-stone-500">Bug report</span>
                 </li>
                 <li className="flex items-center gap-2 text-stone-300">
                   <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="line-through text-stone-500">Faster search</span>
+                  <span className="line-through text-stone-500">Billing issue</span>
                 </li>
                 <li className="flex items-center gap-2 text-stone-400">
                   <span className="w-3.5 h-3.5 rounded-sm border border-stone-600 inline-block" />
-                  Mobile app
+                  Feature request
                 </li>
               </ul>
             </div>
           </div>
+        </div>
+        <div className="mt-4 flex items-center justify-center gap-2 text-xs text-stone-400">
+          <Bot className="w-3.5 h-3.5" />
+          A shared home for prompts, system instructions, and model notes — versioned on every save.
         </div>
       </section>
 
@@ -148,15 +164,15 @@ export default function Landing({ onEnter }: Props) {
       {/* CTA */}
       <section className="max-w-6xl mx-auto px-6 pb-24">
         <div className="rounded-3xl bg-stone-900 px-8 py-14 text-center">
-          <h2 className="text-3xl font-bold text-white tracking-tight">Ready to write your first page?</h2>
+          <h2 className="text-3xl font-bold text-white tracking-tight">Stop losing your best prompts in chat history</h2>
           <p className="mt-3 text-stone-400 max-w-xl mx-auto">
-            No signup needed — the workspace opens with everything set up and ready.
+            Give every prompt a page, every save a version, and every teammate the same source of truth.
           </p>
           <button
             onClick={onEnter}
             className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-white font-medium hover:bg-emerald-400 transition-colors"
           >
-            Open workspace
+            Open your prompt wiki
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -167,7 +183,7 @@ export default function Landing({ onEnter }: Props) {
           <div className="w-5 h-5 rounded-md bg-emerald-600 flex items-center justify-center">
             <FileText className="w-3 h-3 text-white" />
           </div>
-          MarkWiki — Markdown, wikis, and version control in one place.
+          MarkWiki — the AI knowledge &amp; prompt wiki.
         </div>
       </footer>
     </div>
